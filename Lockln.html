@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lock in. Stay focused.</title>
+
+    <meta name="description" content="Lock in. Stay focused.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* subtle live feel */
+        .iphone-screen {
+            animation: pulse 3s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%,100% { opacity: 0.9; }
+            50% { opacity: 1; }
+        }
+
+        /* mobile: cleaner, hide phone */
+        @media (max-width: 768px) {
+            .iphone-mockup { display: none; }
+            .hero-headline { letter-spacing: -0.02em; }
+        }
+        .navbar {
+          position: fixed;
+          top: 0;
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 20px 40px;
+          background: rgba(10,25,47,0.6);
+          backdrop-filter: blur(20px);
+          z-index: 1000;
+        }
+        .nav-logo { font-weight: 600; font-size: 20px; }
+        .nav-links a {
+          margin-left: 30px;
+          text-decoration: none;
+          color: rgba(255,255,255,0.7);
+          transition: 0.3s;
+        }
+        .nav-links a:hover { color: #00CFFF; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at 50% 30%, rgba(0, 207, 255, 0.2), transparent 60%), radial-gradient(circle at 80% 20%, rgba(10,132,255,0.1), transparent 50%), #0A192F;
+            padding: 200px 40px;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+        #timer {
+          font-size: 36px;
+          font-weight: 600;
+        }
+
+        .waitlist-input {
+          margin-top:20px;
+          padding:15px 25px;
+          border-radius:30px;
+          border:none;
+          outline:none;
+          width:250px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0,207,255,0.25), transparent 70%);
+            top: -200px;
+            left: -200px;
+            filter: blur(100px);
+            animation: floatGlow 8s ease-in-out infinite;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1200px;
+        }
+
+        .hero-headline {
+            font-size: clamp(60px, 12vw, 120px);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #00CFFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeUp 1s ease forwards;
+            opacity: 0;
+        }
+
+        .hero-subheadline {
+            font-size: clamp(20px, 3vw, 32px);
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 80px;
+            margin-top: 40px;
+            animation: fadeUp 1.4s ease forwards;
+            opacity: 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #ffffff;
+            background: linear-gradient(135deg, #00CFFF, #0A84FF);
+            border: none;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 207, 255, 0.3);
+            animation: fadeUp 1.8s ease forwards;
+            opacity: 0;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 20px 60px rgba(0, 207, 255, 0.5);
+            filter: brightness(1.1);
+        }
+
+
+        .scroll-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 140px 40px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1),
+                        transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-section.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1.02);
+        }
+        /* cinematic blackout section */
+        .blackout-section {
+            min-height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            text-align: center;
+        }
+
+        .blackout-text {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s ease;
+        }
+
+        .blackout-text:nth-child(1) {
+            transition-delay: 0.2s;
+        }
+
+        .blackout-text:nth-child(2) {
+            transition-delay: 0.8s;
+        }
+
+        .blackout-section.visible .blackout-text {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-headline {
+            font-size: clamp(48px, 8vw, 90px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            text-align: center;
+            max-width: 1000px;
+            opacity: 0.9;
+            text-shadow: 0 0 40px rgba(0,207,255,0.2);
+        }
+
+        .section-bg-focus {
+            background-image: url('https://api.kuse.ai/api/folder/v1/file/39c69468153989dd191bbced737845297605bc900fc4a5dce6159820e4dabc54_2537506.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .section-bg-focus::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .section-bg-productivity {
+            background-image: url('https://api.kuse.ai/api/folder/v1/file/12e1ef2b7895b40fe80550b86e23b0dc354a225548c9050f52b0efd25ba86ecc_2537531.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .section-bg-productivity::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .scroll-headline-relative {
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-showcase {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 200px 40px;
+            position: relative;
+            background-image: url('https://api.kuse.ai/api/folder/v1/file/27efd385a9c3b5633df32a72161795e014918ba5b6f0392b86d42ac578725f25_2537553.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .product-showcase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .product-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .iphone-mockup {
+            width: 300px;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.9) 0%, rgba(40, 40, 40, 0.8) 100%);
+            border-radius: 50px;
+            border: 8px solid rgba(60, 60, 60, 0.8);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8),
+                        0 0 80px rgba(10, 132, 255, 0.3),
+                        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            margin: 80px auto;
+            position: relative;
+            transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: floatPhone 6s ease-in-out infinite;
+        }
+
+        .iphone-mockup:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        }
+
+        .iphone-notch {
+            width: 120px;
+            height: 30px;
+            background: #000000;
+            border-radius: 0 0 20px 20px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .iphone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0A192F, #00CFFF);
+            border-radius: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            color: #ffffff;
+            opacity: 0.9;
+        }
+
+        .features-section {
+            min-height: 100vh;
+            padding: 200px 40px;
+            position: relative;
+            background-image: url('https://api.kuse.ai/api/folder/v1/file/756cb15f33686ca6abb1310b5bc1660076e8721b6449e415b48c047e61400826_2537538.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .features-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .features-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(0,207,255,0.2);
+            border-radius: 32px;
+            padding: 60px 40px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+                        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-card:hover {
+            background: rgba(0, 207, 255, 0.08);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 0 60px rgba(0,207,255,0.3);
+        }
+
+        .feature-title {
+            font-size: clamp(28px, 4vw, 36px);
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .feature-description {
+            font-size: 18px;
+            font-weight: 300;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .credibility-strip {
+            padding: 100px 40px;
+            text-align: center;
+        }
+
+        .credibility-text {
+            font-size: 16px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 0.1em;
+        }
+
+        .credibility-text span {
+            margin: 0 20px;
+        }
+
+        .signature-section {
+            padding: 150px 40px;
+            text-align: center;
+        }
+
+        .signature-text {
+            font-size: clamp(24px, 3vw, 36px);
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 0.05em;
+            text-shadow: 0 0 80px rgba(0,207,255,0.4);
+        }
+        @keyframes fadeUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes floatGlow {
+            0%,100% { transform: translate(0,0); }
+            50% { transform: translate(100px, 100px); }
+        }
+
+        @keyframes floatPhone {
+            0%,100% { transform: perspective(1000px) rotateY(-5deg) translateY(0); }
+            50% { transform: perspective(1000px) rotateY(-5deg) translateY(-20px); }
+        }
+
+        .footer {
+            padding: 80px 40px 60px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .instagram-icon {
+            width: 32px;
+            height: 32px;
+            fill: rgba(255, 255, 255, 0.6);
+            transition: fill 0.3s ease;
+        }
+
+        .instagram-icon:hover {
+            fill: #0A84FF;
+        }
+
+        .footer-email {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-email:hover {
+            color: #0A84FF;
+        }
+
+        .kuse-branding {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 40px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            transition: color 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .kuse-branding:hover {
+            color: rgba(10, 132, 255, 0.8);
+        }
+
+        .kuse-branding svg {
+            height: 1.2em;
+            width: auto;
+        }
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .nav-links a {
+                margin-left: 15px;
+                font-size: 14px;
+            }
+
+            .hero-section {
+                padding: 120px 20px 80px 20px;
+                margin-top: 60px;
+            }
+
+            .hero-headline {
+                font-size: 42px;
+                line-height: 1.2;
+            }
+
+            .hero-subheadline {
+                font-size: 18px;
+                margin-top: 20px;
+                margin-bottom: 40px;
+            }
+
+            .cta-button {
+                padding: 14px 30px;
+                font-size: 14px;
+            }
+
+            .scroll-section {
+                padding: 80px 20px;
+            }
+
+            .scroll-headline {
+                font-size: 28px;
+                line-height: 1.3;
+            }
+
+            .product-showcase {
+                padding: 100px 20px;
+            }
+
+            .iphone-mockup {
+                width: 200px;
+                height: 420px;
+                margin: 40px auto;
+            }
+
+            #timer {
+                font-size: 24px;
+            }
+
+            .features-section {
+                padding: 100px 20px;
+            }
+
+            .features-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .feature-card {
+                padding: 30px 20px;
+            }
+
+            .feature-title {
+                font-size: 20px;
+            }
+
+            .feature-description {
+                font-size: 14px;
+            }
+
+            .credibility-strip {
+                padding: 40px 20px;
+            }
+
+            .credibility-text {
+                font-size: 12px;
+                line-height: 1.6;
+            }
+
+            .credibility-text span {
+                display: block;
+                margin: 6px 0;
+            }
+
+            .signature-section {
+                padding: 60px 20px;
+            }
+
+            .signature-text {
+                font-size: 18px;
+            }
+
+            .footer {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+      <div class="nav-logo">Lockln</div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#waitlist">Join</a>
+      </div>
+    </nav>
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-headline">Lock in.<br>Stay focused.</h1>
+            <p class="hero-subheadline">Built for people who are done wasting time.</p>
+            <a href="#features" class="cta-button">Enter Deep Work</a>
+        </div>
+    </section>
+
+    <section class="credibility-strip">
+        <p class="credibility-text">
+            <span>Built by an Apple Developer</span>
+        </p>
+    </section>
+
+    <section class="scroll-section" id="scroll-1">
+        <h2 class="scroll-headline">Focus is not a feature.</h2>
+    </section>
+
+    <section class="scroll-section" id="scroll-2">
+        <h2 class="scroll-headline">It's a system.</h2>
+    </section>
+
+    <section class="scroll-section section-bg-focus" id="scroll-3">
+        <h2 class="scroll-headline scroll-headline-relative">Built for clarity.</h2>
+    </section>
+
+    <section class="scroll-section section-bg-productivity" id="scroll-4">
+        <h2 class="scroll-headline scroll-headline-relative">Designed with intent.</h2>
+    </section>
+
+    <section class="scroll-section">
+        <h2 class="scroll-headline">Focus is rare.</h2>
+    </section>
+
+    <section class="blackout-section" style="min-height: 60vh; margin-top:40px;">
+        <div>
+            <h2 class="blackout-text">Focus is disappearing.</h2>
+            <h2 class="blackout-text" style="margin-top:20px; opacity:0.8;">
+                We built Lockln to bring it back.
+            </h2>
+        </div>
+    </section>
+
+    <section class="scroll-section">
+        <h2 class="scroll-headline">Focus needs protection.</h2>
+    </section>
+
+    <section class="product-showcase">
+        <div class="product-content">
+            <div class="iphone-mockup">
+                <div class="iphone-notch"></div>
+                <div class="iphone-screen">Lockln</div>
+            </div>
+            <p style="margin-top:20px; opacity:0.7;">Deep Work Mode Active</p>
+            <h2 class="scroll-headline">Everything you need.</h2>
+            <h2 class="scroll-headline" style="margin-top: 40px;">Nothing you don't.</h2>
+        </div>
+    </section>
+
+    <section id="waitlist" class="scroll-section">
+      <h2 class="scroll-headline">Not another productivity app.</h2>
+      <button class="cta-button" style="margin-top:20px;">Launching Soon</button>
+    </section>
+
+    <section class="features-section" id="features">
+        <div class="features-container">
+            <div class="feature-card">
+                <h3 class="feature-title">No notifications. No excuses.</h3>
+                <p class="feature-description">Your phone stops working. You start working.</p>
+            </div>
+            <div class="feature-card">
+                <h3 class="feature-title">Distraction is blocked.</h3>
+                <p class="feature-description">Everything that breaks focus is gone.</p>
+            </div>
+            <div class="feature-card">
+                <h3 class="feature-title">Track focus. Not time.</h3>
+                <p class="feature-description">See how deep you actually work.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="credibility-strip">
+        <p class="credibility-text">
+            <span>Apple Developer</span> · <span>McLaren Talent Pool</span> · <span>Leadership</span>
+        </p>
+    </section>
+
+    <section class="signature-section">
+        <p class="signature-text">Made by Manish Tula</p>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <a href="https://www.instagram.com/lockln.app/" target="_blank">
+                <svg class="instagram-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+            <a href="mailto:support@lockln.com" class="footer-email">support@lockln.com</a>
+        </div>
+        <p style="margin-top:20px; font-size:12px; color:rgba(255,255,255,0.4);">© 2026 Lockln. All rights reserved.</p>
+    </footer>
+
+    <script>
+    const texts = ["Lockln", "Deep Work Mode", "No distractions"];
+    let i = 0;
+    setInterval(() => {
+      const el = document.querySelector('.iphone-screen');
+      if(!el) return;
+      i = (i + 1) % texts.length;
+      el.innerText = texts[i];
+    }, 2500);
+    </script>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: `0px 0px -100px 0px`
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add(`visible`);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll(`.scroll-section`).forEach(section => {
+            observer.observe(section);
+        });
+
+        document.querySelectorAll(`.feature-card`).forEach((card, index) => {
+            setTimeout(() => {
+                observer.observe(card);
+            }, index * 100);
+        });
+
+        document.querySelectorAll(`a[href^="#"]`).forEach(anchor => {
+            anchor.addEventListener(`click`, function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute(`href`));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: `smooth`,
+                        block: `start`
+                    });
+                }
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+          const sections = document.querySelectorAll('.scroll-section');
+          sections.forEach(sec => {
+            const rect = sec.getBoundingClientRect();
+            if(rect.top < window.innerHeight/2 && rect.bottom > window.innerHeight/2){
+              sec.style.transform = 'scale(1.02)';
+            } else {
+              sec.style.transform = 'scale(1)';
+            }
+          });
+        });
+
+        let ticking = false;
+        window.addEventListener(`scroll`, () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const scrolled = window.pageYOffset;
+                    const parallaxElements = document.querySelectorAll(`.hero-section, .section-bg-focus, .section-bg-productivity, .product-showcase, .features-section`);
+                    
+                    parallaxElements.forEach(element => {
+                        const rect = element.getBoundingClientRect();
+                        if (rect.top < window.innerHeight && rect.bottom > 0) {
+                            const speed = 0.5;
+                            const yPos = -(rect.top * speed);
+                            element.style.backgroundPosition = `center ${yPos}px`;
+                        }
+                    });
+                    
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+    </script>
+    <script>
+if (window.innerWidth > 768) {
+    const cursor = document.createElement('div');
+    cursor.style.position = 'fixed';
+    cursor.style.width = '200px';
+    cursor.style.height = '200px';
+    cursor.style.borderRadius = '50%';
+    cursor.style.background = 'radial-gradient(circle, rgba(0,207,255,0.15), transparent 70%)';
+    cursor.style.pointerEvents = 'none';
+    cursor.style.zIndex = '9999';
+    cursor.style.transform = 'translate(-50%, -50%)';
+    document.body.appendChild(cursor);
+
+    document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+    });
+}
+    </script>
+</body>
+<script>
+  document.querySelectorAll('.cta-button').forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      btn.style.transform = 'scale(1.05)';
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = 'scale(1)';
+    });
+  });
+</script>
+</html>
