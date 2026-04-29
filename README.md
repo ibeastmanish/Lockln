@@ -41,13 +41,7 @@ lockln/
 │── script.js  
 │── assets/  
 
-## Getting Started
 
-git clone https://github.com/your-username/lockln.git  
-cd lockln  
-open index.html  
-
-## Future Scope
 
 - AI-based study recommendations  
 - Advanced analytics for learning patterns  
